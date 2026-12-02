@@ -1,5 +1,26 @@
 {
   "valid": [
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-play-video","intent":"PLAY_YOUTUBE_VIDEO","query":"Interstellar trailer"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-play-music","intent":"PLAY_YOUTUBE_MUSIC","query":"Blinding Lights"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-scroll-up","intent":"MEDIA_SCROLL","direction":"up"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-scroll-down","intent":"MEDIA_SCROLL","direction":"down"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-2","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":2},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-20","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":20},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-unicode","intent":"OPEN_YOUTUBE_MUSIC","query":"\ufeffनमस्ते\u00a0दुनिया — 世界の音楽 🎵\u200b"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-app","intent":"OPEN_APP","appName":"Visual Studio Code"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-video","intent":"OPEN_YOUTUBE_VIDEO","query":"Interstellar trailer"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-music","intent":"OPEN_YOUTUBE_MUSIC","query":"Blinding Lights"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-slide","intent":"KEYBOARD_SHORTCUT","direction":"left"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-space","intent":"MEDIA_PLAY_PAUSE"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-lock","intent":"LOCK"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-unlock","intent":"UNLOCK"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"voice_command","id":"voice-app","ok":true,"message":"Opened Visual Studio Code."},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_status","id":"audio-read"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_mute_toggle","id":"audio-mute"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_volume_up","id":"audio-up"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_volume_down","id":"audio-down"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_status","id":"audio-read","ok":true,"volume":42.5,"muted":false},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_volume_up","id":"audio-up","ok":false,"state":"unknown"},
     {
       "v": 1,
       "seq": 1,
@@ -162,9 +183,308 @@
       "type": "error",
       "code": "permission_required",
       "message": "Enable Accessibility"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "screenshot"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "kill_app"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "lock"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 24,
+      "timestamp": 1738000000024,
+      "action": "photo_booth"
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": -16
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": -1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 16
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "brightness",
+      "steps": -16
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "brightness",
+      "steps": -1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "brightness",
+      "steps": 1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "brightness",
+      "steps": 16
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "lock",
+      "id": "gesture-action-2"
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "gesture-action-2",
+      "ok": true
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "gesture-action-2",
+      "ok": false,
+      "message": "The action could not finish."
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_status"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_result",
+      "ok": false,
+      "state": "running"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_result",
+      "ok": false,
+      "state": "unknown",
+      "message": "Action status is unavailable."
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "open_app",
+      "appId": "/System/Applications/Calculator.app",
+      "id": "open-app-1"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "run_command",
+      "command": "printf hello",
+      "id": "command-1"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "apps_list",
+      "id": "catalog-1",
+      "cursor": 0
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "apps_list_result",
+      "id": "catalog-1",
+      "apps": [
+        {
+          "id": "/A.app",
+          "name": "A",
+          "icon": "data:image/png;base64,YQ=="
+        }
+      ],
+      "nextCursor": 1
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "apps_list_result",
+      "id": "catalog-1",
+      "apps": [],
+      "error": "Cannot list apps."
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com/path?key=value#section"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "http://localhost:3000/"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://[::1]:8443/"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status",
+      "id": "nfc-health"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": 12,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "id": "nfc-unlock",
+      "action": "unlock"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "id": "nfc-unlock",
+      "action": "unlock",
+      "ok": true
     }
   ],
   "invalid": [
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-zero","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":0},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-over","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":21},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-fraction","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":1.5},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-string","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":"2"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-boolean","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":true},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-null","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":null},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-missing","intent":"PLAY_VISIBLE_MEDIA_RESULT"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-visible-extra","intent":"PLAY_VISIBLE_MEDIA_RESULT","ordinal":2,"query":"extra"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-scroll-left","intent":"MEDIA_SCROLL","direction":"left"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-scroll-extra","intent":"MEDIA_SCROLL","direction":"down","ordinal":2},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-play-extra","intent":"PLAY_YOUTUBE_VIDEO","query":"video","ordinal":2},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-play-empty","intent":"PLAY_YOUTUBE_MUSIC","query":"\u200b"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"voice-lock-extra","intent":"LOCK","ordinal":2},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"lock","id":"legacy-extra","ordinal":2},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-app-85","intent":"OPEN_APP","appName":"\u0085"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-app-200b","intent":"OPEN_APP","appName":"\u200b"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-app-feff","intent":"OPEN_APP","appName":"\ufeff"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-query-85","intent":"OPEN_YOUTUBE_VIDEO","query":"\u0085"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-query-200b","intent":"OPEN_YOUTUBE_VIDEO","query":"\u200b"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-query-feff","intent":"OPEN_YOUTUBE_VIDEO","query":"\ufeff"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"blank-query-mixed","intent":"OPEN_YOUTUBE_MUSIC","query":"\u0085\u200b\ufeff\u00a0"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","intent":"LOCK"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"UNLOCK","command":"secret"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"RUN_COMMAND","command":"pwd"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"OPEN_APP","appName":"   "},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"OPEN_APP","appName":"Chrome\nSafari"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"OPEN_APP","appName":"Chrome","query":"song"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"OPEN_YOUTUBE_VIDEO","query":"trailer","url":"https://example.com"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"KEYBOARD_SHORTCUT","direction":"delete"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"voice_command","id":"bad","intent":"MEDIA_PLAY_PAUSE","direction":"left"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"lock","id":"bad","intent":"LOCK"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_status"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action","action":"audio_status","id":"bad","command":"pwd"},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_status","id":"bad","ok":true,"volume":101,"muted":false},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_status","id":"bad","ok":true,"volume":50},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_status","id":"bad","ok":true,"muted":false},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"audio_status","id":"bad","ok":false,"state":"unknown","volume":50,"muted":false},
+    {"v":1,"seq":1,"timestamp":1,"type":"system_action_result","action":"voice_command","id":"bad","ok":true,"volume":50,"muted":false},
     null,
     [],
     {},
@@ -417,6 +737,582 @@
       "type": "error",
       "code": "permission_required",
       "message": ""
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "shell"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": 1
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "kill_app",
+      "app": "Terminal"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "screenshot",
+      "command": "anything"
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 0
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 17
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": -17
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 1.5
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": -1.5
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": true
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": "1"
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": null
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "keyboard_backlight",
+      "steps": 1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume"
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "steps": 1
+    },
+    {
+      "v": 1,
+      "type": "system_adjust",
+      "seq": 1,
+      "timestamp": 1,
+      "control": "volume",
+      "steps": 1,
+      "command": "shell"
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "lock",
+      "id": ""
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "lock",
+      "id": null
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "",
+      "ok": true
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "gesture-action-2",
+      "ok": "true"
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "arbitrary_app",
+      "id": "gesture-action-2",
+      "ok": true
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "gesture-action-2",
+      "ok": true,
+      "message": ""
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "ok": true
+    },
+    {
+      "v": 1,
+      "seq": 2,
+      "timestamp": 123456789,
+      "type": "system_action_result",
+      "action": "lock",
+      "id": "gesture-action-2",
+      "ok": true,
+      "unexpected": true
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "",
+      "action": "lock",
+      "type": "system_action_status"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_result",
+      "ok": true,
+      "state": "running"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_result",
+      "ok": false,
+      "state": "finished"
+    },
+    {
+      "v": 1,
+      "seq": 3,
+      "timestamp": 123456789,
+      "id": "gesture-action-2",
+      "action": "lock",
+      "type": "system_action_status",
+      "ok": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "open_app",
+      "id": "x"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "open_app",
+      "appId": "/A.app"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "run_command",
+      "command": "",
+      "id": "x"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "run_command",
+      "command": " \n ",
+      "id": "x"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "run_command",
+      "command": "x\u0000y",
+      "id": "x"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "system_action",
+      "action": "lock",
+      "command": "pwd",
+      "id": "x"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "apps_list",
+      "id": "x",
+      "cursor": -1
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 1,
+      "type": "apps_list_result",
+      "id": "x",
+      "apps": [
+        {
+          "id": "/A.app",
+          "name": "A",
+          "icon": "https://example.com/icon.png"
+        }
+      ]
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "javascript:alert(1)"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "file:///tmp/example"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https:example.com"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "//example.com"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://user:password@example.com"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com/a b"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com/\npath"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com\\path"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": " https://example.com"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com "
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https:///path"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com",
+      "appId": "/Applications/Test.app"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "url-fixture",
+      "url": "https://example.com",
+      "command": "true"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "url": "https://example.com"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "open_url",
+      "id": "missing"
+    },
+    {
+      "v": 1,
+      "type": "system_action",
+      "seq": 1,
+      "timestamp": 1,
+      "action": "lock",
+      "url": "https://example.com"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status",
+      "id": ""
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "system_action",
+      "action": "unlock"
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": -1,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": 0.5,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": true,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": 12,
+      "permission": "yes",
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": 12,
+      "permission": false,
+      "requestDeduplication": false
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "unknown",
+      "uptimeSeconds": 12,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "invalid",
+      "platform": "darwin",
+      "uptimeSeconds": 12,
+      "permission": false,
+      "requestDeduplication": true
+    },
+    {
+      "v": 1,
+      "seq": 1,
+      "timestamp": 123456789,
+      "type": "receiver_status_result",
+      "id": "nfc-health",
+      "serverSessionId": "aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee",
+      "platform": "darwin",
+      "uptimeSeconds": 12,
+      "permission": false,
+      "requestDeduplication": true,
+      "token": "secret"
     }
   ],
   "malformed": [

@@ -1,0 +1,13 @@
+apply plugin: 'com.android.library'
+apply plugin: 'expo-module-gradle-plugin'
+group = 'com.remotemac.widgets'
+version = '1.0.0'
+android {
+  namespace 'com.remotemac.widgets'
+  defaultConfig { versionCode 1; versionName '1.0.0' }
+}
+dependencies {
+  implementation 'com.facebook.react:react-android'
+  // Procedural V6 writer only: no Compose UI runtime/compiler or custom launcher player.
+  implementation 'androidx.compose.remote:remote-creation-android:1.0.0-alpha22'
+}

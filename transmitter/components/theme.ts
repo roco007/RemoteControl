@@ -1,7 +1,27 @@
+import { createContext, useContext, useMemo } from 'react';
 import { Platform } from 'react-native';
-export const theme = {
-  bg: '#101719', surface: '#182124', raised: '#222d30', border: '#334044',
-  text: '#f0f3ed', muted: '#93a3a7', dim: '#617478', accent: '#c4f58a',
-  accentDark: '#273a23', warning: '#f5c98a', error: '#ffafa6',
-  mono: Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' }),
-};
+import { getTheme, themes, type ThemeDefinition, type ThemeId } from './themes';
+
+export type AppTheme = ThemeDefinition & { mono: string | undefined };
+
+const mono = Platform.select({ ios: 'Menlo', android: 'monospace', default: 'monospace' });
+const appThemes = new Map<ThemeId, AppTheme>(themes.map(theme => [theme.id, Object.freeze({ ...theme, mono })]));
+
+export function getAppTheme(id: unknown): AppTheme {
+  return appThemes.get(getTheme(id).id)!;
+}
+
+const ThemeContext = createContext<AppTheme>(getAppTheme('graphite'));
+export const ThemeProvider = ThemeContext.Provider;
+
+export function useTheme(): AppTheme {
+  return useContext(ThemeContext);
+}
+
+export function useThemedStyles<T>(factory: (theme: AppTheme) => T): T {
+  const theme = useTheme();
+  return useMemo(() => factory(theme), [factory, theme]);
+}
+
+/** @deprecated Use useTheme or useThemedStyles so the selection updates live. */
+export const theme = getAppTheme('graphite');

@@ -11,13 +11,18 @@
     "typecheck": "tsc --noEmit -p transmitter/tsconfig.json",
     "test": "vitest run",
     "test:receiver": "bash receiver/scripts/test.sh",
-    "test:integration": "swift build --package-path receiver --product ReceiverIntegrationHarness && node --test scripts/integration.test.mjs",
+    "test:receiver-scripts": "node --test scripts/receiver-build.test.mjs && bash receiver/scripts/test-sync-applications.sh",
+    "test:integration": "bash receiver/scripts/integration.sh",
     "receiver": "bash receiver/scripts/run.sh",
     "build:receiver": "bash receiver/scripts/package.sh",
     "sync:receiver": "bash receiver/scripts/sync.sh",
+    "test:music-extension": "node --test browser-extension/youtube-music/tests/*.test.mjs scripts/music-extension.test.mjs",
+    "prepare:music-extension": "node scripts/prepare-music-extension.mjs",
+    "install:music-extension": "node scripts/install-music-extension.mjs",
+    "uninstall:music-extension": "node scripts/uninstall-music-extension.mjs",
     "protocol:generate": "node shared/generate.mjs",
     "protocol:check": "node shared/generate.mjs --check",
-    "check": "npm run protocol:check && npm run typecheck && npm test && npm run test:receiver"
+    "check": "npm run protocol:check && npm run typecheck && npm test && npm run test:receiver-scripts && npm run test:receiver"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",

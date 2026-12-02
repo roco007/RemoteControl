@@ -1,0 +1,50 @@
+package com.remotemac.widgets
+
+fun main() {
+  val action = "com.remotemac.widgets.OPEN_LOCK_SCREEN_CONTROLS"
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://soundLight", "soundLight", true, true) == "soundLight")
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://mouse", "mouse", true, true) == "mouse")
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://nfc", "nfc", true, true) == "nfc")
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://voice", "voice", true, true) == "voice")
+  for ((uri, mode) in listOf("remotemac-lock-controls://mouse" to "soundLight",
+    "remotemac-lock-controls://mouse/path" to "mouse", "remotemac-lock-controls://mouse?x=1" to "mouse",
+    "remotemac-lock-controls://unknown" to "unknown"))
+    check(ControlPanelHostPolicy.mode(action, uri, mode, true, true) == null)
+  check(ControlPanelHostPolicy.mode("other", "remotemac-lock-controls://mouse", "mouse", true, true) == null)
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://mouse", "mouse", false, true) == null)
+  check(ControlPanelHostPolicy.mode(action, "remotemac-lock-controls://mouse", "mouse", true, false) == null)
+  val current = ControlPanelHostLease("current", "mouse", 1_000)
+  check(!current.usable("current", true))
+  check(!current.admit("old", "mouse", 1_001, true))
+  check(!current.admit("current", "soundLight", 1_001, true))
+  check(!current.admit("current", "mouse", 1_001, false))
+  check(current.admit("current", "mouse", 1_002, true))
+  check(!current.admit("current", "mouse", 1_003, true)) // no redelivery
+  check(current.usable("current", true) && !current.usable("current", false))
+  check(!current.usable("old", true) && !current.revoke("old"))
+  check(current.usable("current", true)) // old-host teardown cannot close the replacement
+  check(current.revoke("current") && !current.revoke("current"))
+  check(!current.usable("current", true) && !current.admit("current", "mouse", 1_003, true))
+  val paused = ControlPanelHostLease("paused", "soundLight", 1_000)
+  check(paused.revoke("paused") && !paused.admit("paused", "soundLight", 1_001, true))
+  val expired = ControlPanelHostLease("expired", "mouse", 1_000)
+  check(!expired.admit("expired", "mouse", 4_001, true))
+  check(!ControlPanelHostLease("future", "mouse", 1_000).admit("future", "mouse", 999, true))
+  check(ControlPanelHostLease("boundary", "mouse", 1_000).admit("boundary", "mouse", 4_000, true))
+  check(ControlPanelHostSize.fit("mouse", 400, 700, 1f) == ControlPanelHostSize(340, 584))
+  check(ControlPanelHostSize.fit("mouse", 280, 424, 1f) == ControlPanelHostSize(280, 424))
+  check(ControlPanelHostSize.fit("mouse", 279, 584, 1f) == null)
+  check(ControlPanelHostSize.fit("mouse", 340, 423, 1f) == null)
+  check(ControlPanelHostSize.fit("mouse", 840, 1272, 3f) == ControlPanelHostSize(840, 1272))
+  check(ControlPanelHostSize.fit("soundLight", 400, 260, 1f) == ControlPanelHostSize(260, 260))
+  check(ControlPanelHostSize.fit("soundLight", 239, 700, 1f) == null)
+  check(ControlPanelHostSize.fit("invalid", 400, 700, 1f) == null)
+  check(ControlPanelHostSize.fit("mouse", 400, 700, Float.NaN) == null)
+  check(ControlPanelHostSize.fit("nfc", 360, 620, 1f) == ControlPanelHostSize(360, 620))
+  check(ControlPanelHostSize.fit("nfc", 280, 240, 1f) == ControlPanelHostSize(280, 240))
+  check(ControlPanelHostSize.fit("nfc", 279, 600, 1f) == null)
+  check(ControlPanelHostSize.fit("voice", 360, 620, 1f) == ControlPanelHostSize(360, 600))
+  check(ControlPanelHostSize.fit("voice", 280, 280, 1f) == ControlPanelHostSize(280, 280))
+  check(ControlPanelHostSize.fit("voice", 280, 279, 1f) == null)
+  println("ControlPanelHostPolicyTest: strict entry, focused admission, exact identity, expiry and permanent revocation passed")
+}

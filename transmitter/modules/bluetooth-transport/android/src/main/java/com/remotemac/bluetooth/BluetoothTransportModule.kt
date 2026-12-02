@@ -27,6 +27,8 @@ import android.os.Handler
 import android.os.Looper
 import android.os.ParcelUuid
 import android.os.SystemClock
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleOwner
 import expo.modules.interfaces.permissions.PermissionsStatus
 import expo.modules.kotlin.Promise
 import expo.modules.kotlin.functions.Queues
@@ -38,13 +40,16 @@ import java.lang.ref.WeakReference
 import java.util.ArrayDeque
 import java.util.UUID
 
-/** One foreground GATT session. All state, including callback cleanup, belongs to the main looper. */
+/** One GATT session shared by the foreground UI and a bounded headless task on the main looper. */
 class BluetoothTransportModule : Module() {
   private val main = Handler(Looper.getMainLooper())
   private var receiverContext: Context? = null
   private var lifecycleApplication: Application? = null
   private var hostActivity: WeakReference<Activity>? = null
-  private var foreground = true
+  private var foreground = false
+  private val backgroundExecution = BluetoothExecutionLease()
+  private var taskReceiverContext: Context? = null
+  private val backgroundExpiry = Runnable { backgroundExecution.owner?.let(::releaseBackgroundExecution) }
   private var destroyed = false
   private var operationGeneration = 0
   private var connectionGeneration = 0
@@ -95,6 +100,8 @@ class BluetoothTransportModule : Module() {
     }
 
     AsyncFunction("startScan") { uuid: String, promise: Promise ->
+      appContext.reactContext?.applicationContext?.let(::registerLifecycle)
+      if (!foreground) { reject(promise, "Open Remote Mac to search for Bluetooth receivers."); return@AsyncFunction }
       val service = parseUUID(uuid, promise) ?: return@AsyncFunction
       val operation = ++operationGeneration
       withPermissions(promise, operation) { startScan(service, promise) }
@@ -119,9 +126,24 @@ class BluetoothTransportModule : Module() {
       stopScan()
       closeConnection("Bluetooth disconnected.", false)
     }.runOnQueue(Queues.MAIN)
+    AsyncFunction("setBackgroundExecution") { owner: String, active: Boolean ->
+      val context = appContext.reactContext?.applicationContext ?: kotlin.error("Android context is unavailable.")
+      registerLifecycle(context)
+      if (active) {
+        check(!destroyed) { "Bluetooth module stopped." }
+        if (backgroundExecution.owner != null && !backgroundExecution.active(SystemClock.elapsedRealtime())) {
+          backgroundExecution.owner?.let(::releaseBackgroundExecution)
+        }
+        check(backgroundExecution.acquire(owner, SystemClock.elapsedRealtime())) { "Another background task owns Bluetooth, or the task identifier is invalid." }
+        android.util.Log.i("RemoteMacNFC", "[NFC] Bluetooth background lease acquired")
+        registerTaskReceiver(context)
+        main.removeCallbacks(backgroundExpiry)
+        main.postDelayed(backgroundExpiry, (backgroundExecution.expiresAt - SystemClock.elapsedRealtime()).coerceAtLeast(0))
+      } else releaseBackgroundExecution(owner)
+    }.runOnQueue(Queues.MAIN)
     OnActivityEntersForeground {
       main.post {
-        if (!destroyed) {
+        if (!destroyed && appContext.currentActivity?.let(::isUserActivity) == true) {
           appContext.reactContext?.applicationContext?.let(::registerLifecycle)
           appContext.currentActivity?.let { hostActivity = WeakReference(it) }
           foreground = true
@@ -133,11 +155,15 @@ class BluetoothTransportModule : Module() {
     OnDestroy {
       main.post {
         destroyed = true
+        main.removeCallbacks(backgroundExpiry)
+        backgroundExecution.owner?.let(backgroundExecution::release)
         operationGeneration += 1
         stopScan()
         closeConnection("Bluetooth module stopped.", false)
         receiverContext?.let { try { it.unregisterReceiver(receiver) } catch (_: Exception) { } }
         receiverContext = null
+        taskReceiverContext?.let { try { it.unregisterReceiver(taskCompletion) } catch (_: Exception) { } }
+        taskReceiverContext = null
         lifecycleApplication?.unregisterActivityLifecycleCallbacks(lifecycle)
         lifecycleApplication = null
         hostActivity = null
@@ -160,15 +186,16 @@ class BluetoothTransportModule : Module() {
   }
 
   private fun withPermissions(promise: Promise, operation: Int, action: () -> Unit) {
-    if (destroyed || !foreground) { reject(promise, "Keep Remote Mac open to use Bluetooth."); return }
     val context = appContext.reactContext?.applicationContext ?: run { reject(promise, "Android context is unavailable."); return }
+    registerLifecycle(context)
+    if (destroyed || !canUseTransport()) { reject(promise, "Keep Remote Mac open to use Bluetooth."); return }
     if (!context.packageManager.hasSystemFeature(PackageManager.FEATURE_BLUETOOTH_LE) || adapter() == null) {
       state("unsupported"); reject(promise, "Bluetooth Low Energy is unavailable on this device."); return
     }
     registerReceiver(context)
     registerLifecycle(context)
     fun granted() {
-      if (operation != operationGeneration || destroyed || !foreground) { reject(promise, "Bluetooth operation canceled."); return }
+      if (operation != operationGeneration || destroyed || !canUseTransport()) { reject(promise, "Bluetooth operation canceled."); return }
       try {
         if (adapter()?.isEnabled != true) { state("poweredOff"); reject(promise, "Turn on Bluetooth in Android Settings."); return }
         state("poweredOn")
@@ -177,6 +204,7 @@ class BluetoothTransportModule : Module() {
       catch (error: Exception) { reject(promise, "Bluetooth could not start: ${error.message ?: "unknown error"}.") }
     }
     if (hasPermissions(context)) { granted(); return }
+    if (!foreground) { state("unauthorized"); reject(promise, "Open Remote Mac and allow Bluetooth permission before using NFC in the background."); return }
     val permissions = appContext.permissions ?: run { reject(promise, "Bluetooth permission manager is unavailable."); return }
     val required = if (Build.VERSION.SDK_INT >= 31) arrayOf(Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT)
       else arrayOf(Manifest.permission.ACCESS_FINE_LOCATION)
@@ -235,7 +263,10 @@ class BluetoothTransportModule : Module() {
   }
 
   private fun registerLifecycle(context: Context) {
-    appContext.currentActivity?.let { hostActivity = WeakReference(it) }
+    appContext.currentActivity?.takeIf(::isUserActivity)?.let {
+      hostActivity = WeakReference(it)
+      foreground = (it as? LifecycleOwner)?.lifecycle?.currentState?.isAtLeast(Lifecycle.State.STARTED) ?: it.hasWindowFocus()
+    }
     if (lifecycleApplication != null) return
     val application = context.applicationContext as? Application ?: return
     application.registerActivityLifecycleCallbacks(lifecycle)
@@ -244,7 +275,7 @@ class BluetoothTransportModule : Module() {
 
   private val lifecycle = object : Application.ActivityLifecycleCallbacks {
     override fun onActivityResumed(activity: Activity) {
-      if (destroyed) return
+      if (destroyed || !isUserActivity(activity)) return
       if (activity === hostActivity?.get() || activity === appContext.currentActivity) {
         hostActivity = WeakReference(activity)
         foreground = true
@@ -257,15 +288,46 @@ class BluetoothTransportModule : Module() {
       // host behind those dialogs must remain connected; actual onStop closes it.
       foreground = false
       sendEvent("onAppState", mapOf("active" to false))
-      operationGeneration += 1
       stopScan()
-      closeConnection("Bluetooth disconnected because Remote Mac entered the background.", false)
+      if (!backgroundExecution.active(SystemClock.elapsedRealtime())) {
+        operationGeneration += 1
+        closeConnection("Bluetooth disconnected because Remote Mac entered the background.", false)
+      } else {
+        // A pairing started in the UI must not progress into a background prompt.
+        try { if (gatt?.device?.bondState != BluetoothDevice.BOND_BONDED && gatt != null) fail("Pair the Mac in Remote Mac before using NFC in the background.") }
+        catch (_: SecurityException) { fail("Bluetooth permission was removed.") }
+      }
     }
     override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) = Unit
     override fun onActivityStarted(activity: Activity) = Unit
     override fun onActivityPaused(activity: Activity) = Unit
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) = Unit
     override fun onActivityDestroyed(activity: Activity) = Unit
+  }
+
+  private fun isUserActivity(activity: Activity) = activity.javaClass.name != "com.remotemac.nfc.NfcDispatchActivity"
+  private fun canUseTransport() = backgroundExecution.permitsTransport(foreground, SystemClock.elapsedRealtime())
+  private val taskCompletion = object : BroadcastReceiver() {
+    override fun onReceive(context: Context?, intent: Intent?) {
+      if (intent?.action == TASK_ENDED) intent.getStringExtra("scanId")?.let(::releaseBackgroundExecution)
+    }
+  }
+  private fun registerTaskReceiver(context: Context) {
+    if (taskReceiverContext != null) return
+    val filter = IntentFilter(TASK_ENDED)
+    if (Build.VERSION.SDK_INT >= 33) context.registerReceiver(taskCompletion, filter, Context.RECEIVER_NOT_EXPORTED)
+    else { @Suppress("DEPRECATION") context.registerReceiver(taskCompletion, filter) }
+    taskReceiverContext = context
+  }
+  private fun releaseBackgroundExecution(owner: String) {
+    if (!backgroundExecution.release(owner)) return
+    android.util.Log.i("RemoteMacNFC", "[NFC] Bluetooth background lease released")
+    main.removeCallbacks(backgroundExpiry)
+    if (!foreground) {
+      operationGeneration += 1
+      stopScan()
+      closeConnection("Background NFC execution ended.", false)
+    }
   }
 
   private fun publishState() {
@@ -339,6 +401,9 @@ class BluetoothTransportModule : Module() {
     val callback = sessionCallback(generation)
     try {
       val device = adapter()?.getRemoteDevice(id) ?: run { fail("Bluetooth is unavailable."); return }
+      if (!backgroundExecution.permitsPeer(foreground, device.bondState == BluetoothDevice.BOND_BONDED, SystemClock.elapsedRealtime())) {
+        fail("Pair the Mac in Remote Mac before using NFC in the background."); return
+      }
       gatt = if (Build.VERSION.SDK_INT >= 26) {
         device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE, BluetoothDevice.PHY_LE_1M_MASK, main)
       } else device.connectGatt(context, false, callback, BluetoothDevice.TRANSPORT_LE)
@@ -426,6 +491,9 @@ class BluetoothTransportModule : Module() {
   private fun ensureBond(candidate: BluetoothGatt) {
     if (gatt !== candidate || ready || awaitingBond || subscriptionStarted) return
     try {
+      if (!backgroundExecution.permitsPeer(foreground, candidate.device.bondState == BluetoothDevice.BOND_BONDED, SystemClock.elapsedRealtime())) {
+        fail("Pair the Mac in Remote Mac before using NFC in the background."); return
+      }
       when (candidate.device.bondState) {
         BluetoothDevice.BOND_BONDED -> subscribe(candidate)
         BluetoothDevice.BOND_BONDING -> { awaitingBond = true }
@@ -457,7 +525,7 @@ class BluetoothTransportModule : Module() {
   }
 
   private fun send(message: String, promise: Promise) {
-    if (!ready || gatt == null || !foreground) { reject(promise, "Bluetooth is not connected."); return }
+    if (!ready || gatt == null || !canUseTransport()) { reject(promise, "Bluetooth is not connected."); return }
     val payload = message.toByteArray(Charsets.UTF_8)
     if (payload.isEmpty() || payload.size > MAX_MESSAGE_BYTES) { reject(promise, "Bluetooth message must be between 1 and $MAX_MESSAGE_BYTES bytes."); return }
     val frame = ByteBuffer.allocate(payload.size + 4).putInt(payload.size).put(payload).array()
@@ -579,6 +647,7 @@ class BluetoothTransportModule : Module() {
   private fun reject(promise: Promise, message: String) = promise.reject("ERR_BLUETOOTH_TRANSPORT", message, null)
 
   companion object {
+    private const val TASK_ENDED = "com.remotemac.nfc.BACKGROUND_TASK_ENDED"
     private const val MAX_MESSAGE_BYTES = 16_384
     private const val MAX_QUEUED_BYTES = 32_768
     private const val MAX_INPUT_AGE_MS = 2_000L

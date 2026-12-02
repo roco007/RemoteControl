@@ -1,6 +1,7 @@
 import AppKit
 import ApplicationServices
 import ReceiverCore
+import OSLog
 
 final class ApplicationDelegate: NSObject, NSApplicationDelegate {
     private var statusItem: NSStatusItem?
@@ -13,9 +14,12 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
             guard let port = UInt16(configured), port > 0 else { throw StartupError.invalidPort }
             let pairing = try PairingManager(store: KeychainTrustStore())
             let origins = Set((ProcessInfo.processInfo.environment["REMOTE_MAC_ALLOWED_ORIGINS"] ?? "").split(separator: ",").map(String.init))
-            let server = ReceiverServer(port: port, pairing: pairing, sink: NativeInput(), origins: origins, bluetoothEnabled: true)
+            let unlockCredentials = MacUnlockCredentialStore()
+            let input = NativeInput(unlockPassword: unlockCredentials.password)
+            let server = ReceiverServer(port: port, pairing: pairing, sink: input, origins: origins, bluetoothEnabled: true)
             self.server = server
-            let controller = ReceiverWindow(server: server); self.receiverWindow = controller
+            let controller = ReceiverWindow(server: server, unlockCredentials: unlockCredentials); self.receiverWindow = controller
+            input.onLockStatus = { [weak controller] in controller?.showLockStatus($0) }
             server.onUpdate = { [weak self, weak controller] snapshot in
                 controller?.update(snapshot)
                 self?.statusItem?.button?.toolTip = snapshot.deviceName.map { "Remote Mac: \($0) connected via \(snapshot.activeTransport?.rawValue ?? "local connection")" } ?? "Remote Mac: Wi-Fi \(snapshot.status) · Bluetooth \(snapshot.bluetoothStatus)"
@@ -28,7 +32,12 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
             menu.addItem(.separator())
             menu.addItem(withTitle: "Quit Remote Mac Control", action: #selector(quit), keyEquivalent: "q").target = self
             item.menu = menu; statusItem = item
-            sleepObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak server] _ in server?.disconnectController() }
+            sleepObserver = NSWorkspace.shared.notificationCenter.addObserver(forName: NSWorkspace.willSleepNotification, object: nil, queue: .main) { [weak input, weak server] _ in
+                input?.cancelForSystemSleep()
+                server?.disconnectController()
+            }
+            do { try YouTubeMusicTabBridge.shared.start() }
+            catch { Logger(subsystem: "com.remotemac.receiver", category: "music_bridge").error("Music bridge unavailable; check local extension setup.") }
             server.start(); showWindow()
         } catch {
             let alert = NSAlert(); alert.messageText = "Remote Mac Control could not start"; alert.informativeText = error.localizedDescription; alert.runModal()
@@ -42,6 +51,7 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
     func applicationWillTerminate(_ notification: Notification) {
         if let sleepObserver { NSWorkspace.shared.notificationCenter.removeObserver(sleepObserver) }
         server?.stop()
+        YouTubeMusicTabBridge.shared.stop()
     }
     enum StartupError: LocalizedError {
         case invalidPort
@@ -49,7 +59,9 @@ final class ApplicationDelegate: NSObject, NSApplicationDelegate {
     }
 }
 
-if CommandLine.arguments.contains("--diagnostics") {
+if let nativeHostFlag = CommandLine.arguments.firstIndex(of: "--music-native-host") {
+    exit(MusicBridgeNativeHost.run(arguments: Array(CommandLine.arguments.dropFirst(nativeHostFlag + 1))))
+} else if CommandLine.arguments.contains("--diagnostics") {
     let data = try JSONSerialization.data(withJSONObject: ["permission": AXIsProcessTrusted(), "addresses": LocalNetwork.advertisedAddresses(), "port": Wire.defaultPort, "protocolVersion": Wire.version, "serviceType": Wire.serviceType, "bluetoothServiceUUID": BluetoothWire.serviceUUID], options: [.prettyPrinted, .sortedKeys])
     print(String(decoding: data, as: UTF8.self))
 } else if CommandLine.arguments.contains("--verify-input") {

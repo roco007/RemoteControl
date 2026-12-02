@@ -2,8 +2,8 @@
 set -euo pipefail
 RECEIVER_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 REPO_ROOT="$(cd "$RECEIVER_ROOT/.." && pwd)"
-swift build --package-path "$RECEIVER_ROOT" -c release --product RemoteMacReceiver
-BIN_DIR="$(swift build --package-path "$RECEIVER_ROOT" -c release --show-bin-path)"
+bash "$RECEIVER_ROOT/scripts/swift.sh" build -c release --product RemoteMacReceiver
+BIN_DIR="$(bash "$RECEIVER_ROOT/scripts/swift.sh" build -c release --show-bin-path)"
 APP_PATH="$REPO_ROOT/dist/Remote Mac Control.app"
 mkdir -p "$APP_PATH/Contents/MacOS" "$APP_PATH/Contents/Resources"
 cp "$BIN_DIR/RemoteMacReceiver" "$APP_PATH/Contents/MacOS/RemoteMacReceiver"

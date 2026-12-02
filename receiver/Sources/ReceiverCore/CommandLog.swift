@@ -26,6 +26,7 @@ public enum ReceiverCommandLog {
             "result": result
         ]
         if let deviceID { record["deviceId"] = deviceID }
+        if message?.kind == .receiverStatus { record["category"] = "NFC" }
         if let message {
             var command = message.fields
             if message.kind == .authentication, command["code"] != nil { command["code"] = "<redacted>" }
@@ -33,6 +34,18 @@ public enum ReceiverCommandLog {
             if message.kind == .keyboardText {
                 command["textLength"] = message.string("text").utf16.count
                 command["text"] = "<redacted>"
+            }
+            if command["command"] != nil {
+                command["commandLength"] = message.string("command").utf16.count
+                command["command"] = "<redacted>"
+            }
+            if command["url"] != nil {
+                command["urlLength"] = message.string("url").utf16.count
+                command["url"] = "<redacted>"
+            }
+            for key in ["query", "appName"] where command[key] != nil {
+                command[key + "Length"] = message.string(key).utf16.count
+                command[key] = "<redacted>"
             }
             record["command"] = command
         }

@@ -1,0 +1,5 @@
+{
+  "platforms": ["apple", "android"],
+  "apple": { "modules": ["NfcReaderModule"] },
+  "android": { "modules": ["com.remotemac.nfc.NfcReaderModule"] }
+}

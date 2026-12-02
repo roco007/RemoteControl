@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Remote Mac · YouTube &amp; Music</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <p class="eyebrow">REMOTE MAC</p>
+    <h1>YouTube &amp; Music</h1>
+    <div class="connection" aria-live="polite" role="status">
+      <span id="indicator" aria-hidden="true"></span>
+      <strong id="status">Checking connection…</strong>
+    </div>
+    <p id="message">Keep Remote Mac running on your Mac.</p>
+    <button id="reconnect" type="button">Reconnect</button>
+    <p class="scope">Uses the existing YouTube and YouTube Music app tabs in this Chrome profile. Shares their addresses, media identifiers and playback status with Remote Mac.</p>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>

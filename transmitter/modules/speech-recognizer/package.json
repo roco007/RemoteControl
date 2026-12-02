@@ -1,0 +1,7 @@
+{
+  "name": "remote-speech-recognizer",
+  "version": "1.0.0",
+  "private": true,
+  "main": "index.ts",
+  "description": "Platform speech recognition for foreground Remote Mac voice commands"
+}

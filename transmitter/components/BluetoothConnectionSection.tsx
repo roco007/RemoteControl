@@ -7,12 +7,14 @@ import type { ConnectionSnapshot } from '../networking/types';
 import type { TransportMode } from '../networking/Transport';
 import type { Settings } from '../services/settings';
 import { ActionButton } from './Controls';
-import { theme as t } from './theme';
+import { useTheme, useThemedStyles, type AppTheme } from './theme';
 
 const choices: Array<[TransportMode, string]> = [['automatic', 'Automatic'], ['wifi', 'Wi-Fi'], ['bluetooth', 'Bluetooth']];
 export function BluetoothConnectionSection({ visible, client, connection, settings, onSettings }: {
   visible: boolean; client: ConnectionManager; connection: ConnectionSnapshot; settings: Settings; onSettings: (settings: Settings) => void;
 }) {
+  const t = useTheme();
+  const s = useThemedStyles(createStyles);
   const [devices, setDevices] = useState<BluetoothDevice[]>([]);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState('');
@@ -82,11 +84,11 @@ export function BluetoothConnectionSection({ visible, client, connection, settin
     {settings.bluetooth && <View style={s.summary}><Text style={s.title}>Selected: {settings.bluetooth.name}</Text><Text style={s.detail}>{settings.bluetooth.serverId ? 'Authorized receiver remembered' : 'Connect and authorize this Mac before relying on failover'}</Text><View style={s.heading}><ActionButton title="Connect Bluetooth" disabled={!bleBridge} onPress={() => selectMode('bluetooth')} /><ActionButton title="Forget device" onPress={() => { stop(); client.disconnect(); onSettings({ ...settings, bluetooth: undefined, transportMode: 'automatic' }); }} /></View></View>}
   </View>;
 }
-const s = StyleSheet.create({
+const createStyles = (t: AppTheme) => StyleSheet.create({
   section: { gap: 12 }, label: { color: t.muted, fontSize: 9, letterSpacing: 1.2, fontFamily: t.mono },
-  summary: { gap: 5, padding: 13, backgroundColor: t.surface, borderRadius: 12 }, title: { color: t.text, fontSize: 13 },
+  summary: { gap: 5, padding: 13, backgroundColor: t.surface, borderRadius: t.radius }, title: { color: t.text, fontSize: 13 },
   detail: { color: t.muted, fontSize: 11, lineHeight: 17 }, choices: { flexDirection: 'row', gap: 7, flexWrap: 'wrap' },
-  choice: { borderWidth: 1, borderColor: t.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 13 }, selected: { borderColor: t.accentDark, backgroundColor: t.accentDark }, choiceText: { color: t.muted, fontSize: 12 },
+  choice: { borderWidth: 1, borderColor: t.border, borderRadius: t.controlRadius, paddingHorizontal: 12, paddingVertical: 13 }, selected: { borderColor: t.accentDark, backgroundColor: t.accentDark }, choiceText: { color: t.muted, fontSize: 12 },
   disabled: { opacity: 0.45 },
-  heading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }, device: { flexDirection: 'row', alignItems: 'center', gap: 9, padding: 13, backgroundColor: t.surface, borderRadius: 12 }, error: { color: t.error, fontSize: 12, lineHeight: 18 },
+  heading: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }, device: { borderBottomWidth: 1, flexDirection: 'row', alignItems: 'center', gap: 9, padding: 13, backgroundColor: t.minimal ? t.bg : t.surface, borderRadius: t.minimal ? 0 : t.radius }, error: { color: t.error, fontSize: 12, lineHeight: 18 },
 });

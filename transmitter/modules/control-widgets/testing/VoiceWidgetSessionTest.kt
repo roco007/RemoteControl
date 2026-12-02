@@ -1,0 +1,36 @@
+package com.remotemac.widgets
+
+/** Pure host JVM coverage; no Android app or microphone is started. */
+fun main() {
+  val now = 100_000L
+  val once = VoiceWidgetSession("one", 7, now)
+  check(once.phase == "listening")
+  check(once.acceptFinal("  open Safari  ", 0.9, now + 2_000)?.transcript == "open Safari")
+  check(once.phase == "processing")
+  check(once.dispatchAllowed(now + 2_001))
+  check(!once.dispatchAllowed(now + 90_000))
+  check(once.acceptFinal("open Safari", 0.9, now + 2_001) == null)
+  check(!once.finish("wrong-operation"))
+  check(once.finish("one"))
+  check(!once.finish("one"))
+  check(once.phase == "idle")
+  check(!once.dispatchAllowed(now + 3_000))
+  val canceled = VoiceWidgetSession("cancel", 8, now)
+  check(canceled.finish("cancel"))
+  check(canceled.acceptFinal("lock", null, now + 3) == null)
+  val late = VoiceWidgetSession("late", 8, now)
+  check(late.acceptFinal("lock", null, now + 20_001) == null)
+  check(!late.dispatchAllowed(now + 90_001))
+  check(VoiceWidgetSession("empty", 9, now).acceptFinal("  ", null, now) == null)
+  check(VoiceWidgetSession("long", 9, now).acceptFinal("a".repeat(321), null, now) == null)
+  check(VoiceWidgetSession("control", 9, now).acceptFinal("open\nSafari", null, now) == null)
+  val confidence = VoiceWidgetSession("confidence", 9, now).acceptFinal("lock", -1.0, now)
+  check(confidence != null && confidence.confidence == null)
+  for (invalid in listOf(Double.NaN, Double.POSITIVE_INFINITY, 1.01, -0.1, -2.0))
+    check(VoiceWidgetSession("bad-confidence", 9, now).acceptFinal("lock", invalid, now) == null)
+  check(VoiceWidgetSession.canAcquireMicrophone(null, 0, "voice", now))
+  check(!VoiceWidgetSession.canAcquireMicrophone("foreground", now + 10, "voice", now))
+  check(VoiceWidgetSession.canAcquireMicrophone("foreground", now - 1, "voice", now))
+  check(VoiceWidgetSession.canAcquireMicrophone("voice", now + 10, "voice", now))
+  println("Voice widget: final once, cancellation, capture/dispatch deadlines, transcript validation and microphone admission passed.")
+}

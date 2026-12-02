@@ -1,0 +1,3 @@
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent">
+  <TextView android:id="@+id/widget_voice_mic" android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center" android:background="@drawable/remote_mac_widget_center" android:text="🎙" android:textColor="#101719" android:textSize="26sp" android:gravity="center" android:includeFontPadding="false" android:contentDescription="Voice control. Tap to listen without opening Remote Mac." />
+</FrameLayout>

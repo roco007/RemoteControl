@@ -1,0 +1,12 @@
+{
+  "device": "Nothing A024",
+  "nativeHeadlessUnknownTag": "passed",
+  "nativeHeadlessConnectionLeases": "passed",
+  "activityCreations": 0,
+  "testPackage": "com.remotemac.transmitter.nfcqa",
+  "testMinification": false,
+  "originalInstalledApkUnchanged": true,
+  "qaPackagesRemoved": true,
+  "physicalNfcTagVerified": false,
+  "macSideEffectVerified": false
+}

@@ -1,0 +1,10 @@
+{
+  "package": "com.remotemac.transmitter",
+  "apkSha256": "34c58d97b0c16d1c357d673c5b2d12fbc6a0360554b5962eaba2501b055a5a22",
+  "bundleSha256": "7109c3184cc546b0751a228530e2ecfcc3732bd1f048c665ac31495997f87441",
+  "backgroundSourceSha256": "c071b7459476b2fa0429e70062bb526c5f85309a18655de14c09a1ae1f596491",
+  "productionMinification": true,
+  "nativeTests": 296,
+  "configPluginTests": 4,
+  "installedOriginalReplaced": false
+}

@@ -4,6 +4,8 @@ export interface BluetoothDevice { id: string; name: string; rssi: number }
 export type BluetoothState = 'unknown' | 'resetting' | 'unsupported' | 'unauthorized' | 'poweredOff' | 'poweredOn';
 type Subscription = { remove(): void };
 export interface BleBridge {
+  /** Bounded headless lease; background connects require permissions and an already bonded peer. */
+  setBackgroundExecution?(owner: string, active: boolean): Promise<void>;
   startScan(serviceUUID: string): Promise<void>;
   stopScan(): Promise<void>;
   connect(deviceId: string, serviceUUID: string, writeUUID: string, notifyUUID: string): Promise<void>;

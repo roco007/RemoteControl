@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Remote Mac YouTube & Music",
+  "version": "1.4.4",
+  "description": "Connect the installed YouTube and YouTube Music apps to Remote Mac for playback in their existing tabs.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAu5x9i8RV9+oca/2S5UDOSxvQB9XPT5Pc2eq1I+gCymgsJv3udY2fCPCeqI44O3eDvbnJRsuP49uiZA9d0aX6avErZ6PoVYRDkvYy0rJEJhpchvxZL+wXYvc23yb3wvB5epjwcK62Lz03O73XQAQ+UIMYtz7LcIKLatxNr9CAizsGTURamnYQG7Vg+dqmsoS1psZtAXqJCYVYZDDGSnKOq9RlrYZhUNBbyBK2HS4ijbjMva2JJpPigvmfr8bJesT54lnSBWTyk2BGJmYoxuDADYBtdnGe+i9h/TmHS+Vv/q9pryXPNPkV9naM601Ts/bYtjX4AYhVGEyUxiT7XUnm+QIDAQAB",
+  "permissions": ["nativeMessaging", "storage", "scripting"],
+  "host_permissions": ["https://music.youtube.com/*", "https://www.youtube.com/*"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": { "default_popup": "popup.html", "default_title": "Remote Mac YouTube & Music" }
+}

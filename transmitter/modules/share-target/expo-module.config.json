@@ -1,0 +1,5 @@
+{
+  "platforms": ["android"],
+  "android": { "modules": ["com.remotemac.share.ShareTargetModule"] }
+}
+
